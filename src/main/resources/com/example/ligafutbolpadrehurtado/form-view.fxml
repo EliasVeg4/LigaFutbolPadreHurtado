@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.ligafutbolpadrehurtado.controller.FormController"
+            styleClass="root-pane">
+    <VBox spacing="14">
+        <padding><Insets top="20" right="24" bottom="20" left="24"/></padding>
+        <Label text="Ficha de Inscripción de Equipo" styleClass="title-label"/>
+
+        <GridPane hgap="12" vgap="10">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="180"/>
+                <ColumnConstraints hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Modalidad de Fútbol:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbTipo" prefWidth="250" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Código (FUT-XXX000):" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCodigo" promptText="Ej: FUT-HUR001" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Nombre del Equipo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNombre" promptText="3 a 40 caracteres" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Cantidad de Jugadores:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Spinner fx:id="spnJugadores" editable="true" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Color de Camiseta:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtColor" promptText="Ej: Azul y Blanco" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+            <Label text="Rama:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbRama" prefWidth="250" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+            <Label text="Estado:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbEstado" prefWidth="250" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Separator/>
+        <Label text="Club Deportivo / Organización Asociada" styleClass="section-label"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <ComboBox fx:id="cmbClub" prefWidth="320" promptText="Seleccione un club existente"/>
+            <CheckBox fx:id="chkNuevoClub" text="Registrar nuevo club"/>
+        </HBox>
+
+        <VBox fx:id="boxNuevoClub" spacing="8" visible="false" managed="false" styleClass="sub-panel">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <TextField fx:id="txtRutClub" promptText="RUT Club (ej: 65.123.456-7)"/>
+            <TextField fx:id="txtNombreClub" promptText="Nombre del Club u Organización"/>
+            <ComboBox fx:id="cmbSectorClub" promptText="Sector de Padre Hurtado" prefWidth="250"/>
+            <TextField fx:id="txtTelefonoClub" promptText="Teléfono delegado (9 dígitos)"/>
+        </VBox>
+
+        <Separator/>
+        <Label text="Datos Específicos de la Modalidad" styleClass="section-label"/>
+
+        <VBox fx:id="boxFutbol11" spacing="8" styleClass="sub-panel">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Categoría:" prefWidth="140"/>
+                <ComboBox fx:id="cmbCategoriaF11" prefWidth="220"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Tipo de Cancha:" prefWidth="140"/>
+                <ComboBox fx:id="cmbCanchaF11" prefWidth="220"/>
+            </HBox>
+        </VBox>
+
+        <VBox fx:id="boxFutbolito" spacing="8" visible="false" managed="false" styleClass="sub-panel">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Horario Preferente:" prefWidth="140"/>
+                <ComboBox fx:id="cmbHorarioF7" prefWidth="220"/>
+            </HBox>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Partidos Previos:" prefWidth="140"/>
+                <Spinner fx:id="spnPartidosF7" editable="true"/>
+            </HBox>
+        </VBox>
+
+        <VBox fx:id="boxFutsal" spacing="8" visible="false" managed="false" styleClass="sub-panel">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Nivel Competitivo:" prefWidth="140"/>
+                <ComboBox fx:id="cmbNivelFs" prefWidth="220"/>
+            </HBox>
+            <CheckBox fx:id="chkPetosFs" text="Requiere petos de entrenamiento (+$3.000)"/>
+        </VBox>
+
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-secondary"/>
+            <Button text="Guardar Equipo" onAction="#onGuardar" styleClass="btn-primary"/>
+        </HBox>
+    </VBox>
+</ScrollPane>

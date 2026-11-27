@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.ligafutbolpadrehurtado.controller.MainController"
+            styleClass="root-pane">
+
+    <top>
+        <VBox spacing="12" styleClass="header-box">
+            <padding><Insets top="18" right="20" bottom="15" left="20"/></padding>
+            <Label text="Liga Comunal de Fútbol Padre Hurtado (LCFPH)" styleClass="title-label"/>
+            <Label text="Gestión de Equipos Inscritos y Clubes Vecinales" styleClass="subtitle-label"/>
+
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código (FUT-...) o club..." prefWidth="300"/>
+                <Label text="Filtrar por modalidad:"/>
+                <ComboBox fx:id="cmbFiltroTipo" prefWidth="160"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nuevo Equipo" onAction="#onNuevoEquipo" styleClass="btn-primary"/>
+                <Button text="Editar Seleccionado" onAction="#onEditarEquipo" styleClass="btn-secondary"/>
+                <Button text="Eliminar" onAction="#onEliminarEquipo" styleClass="btn-danger"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="20" bottom="10" left="20"/></padding>
+            <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="120"/>
+                    <TableColumn fx:id="colNombre" text="Nombre del Equipo" prefWidth="210"/>
+                    <TableColumn fx:id="colTipo" text="Modalidad" prefWidth="130"/>
+                    <TableColumn fx:id="colClub" text="Club / Organización" prefWidth="230"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="180"/>
+                    <TableColumn fx:id="colCosto" text="Inscripción ($)" prefWidth="120"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="25" alignment="CENTER_RIGHT" styleClass="footer-box">
+            <padding><Insets top="12" right="20" bottom="12" left="20"/></padding>
+            <Label fx:id="lblTotalEquipos" text="Equipos registrados: 0" styleClass="indicator-label"/>
+            <Label fx:id="lblSumaCostos" text="Recaudación total: $0" styleClass="indicator-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>
