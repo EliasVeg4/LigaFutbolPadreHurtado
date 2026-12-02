@@ -37,7 +37,7 @@ INSERT INTO club_deportivo (rut, nombre, sector, telefono) VALUES
 ('65.333.444-5', 'Junta de Vecinos Santa Rosa', 'Santa Rosa de Chena', '912345678');
 
 INSERT INTO equipo_futbol (codigo, tipo_equipo, nombre, cantidad_jugadores, color_camiseta, rama, estado, costo_inscripcion, rut_club, categoria, tipo_cancha) VALUES
-('FUT-HUR001', 'FUTBOL_11', 'Huracán del Centro', 18, 'Azul y Blanco', 'Masculino', 'Inscrito', 55000, '65.111.222-3', 'Adulto', 'Césped sintético');
-
+('FUT-HUR001', 'FUTBOL_11', 'Huracán del Centro', 18, 'Azul y Blanco', 'Masculino', 'Inscrito', 55000, '65.111.222-3', 'Adulto', 'Césped sintético'),
+('FUT-CVR003', 'FUTBOL_11', 'Julio Covarrubias FC', 20, 'Blanco y Azul', 'Masculino', 'Inscrito', 47000, '65.111.222-3', 'Juvenil', 'Césped sintético');
 INSERT INTO equipo_futbol (codigo, tipo_equipo, nombre, cantidad_jugadores, color_camiseta, rama, estado, costo_inscripcion, rut_club, horario_preferente, partidos_previos) VALUES
 ('FUT-SRO002', 'FUTBOLITO', 'Leonas de Santa Rosa', 11, 'Rojo', 'Femenino', 'Nómina Validada', 35000, '65.333.444-5', 'Nocturno', 6);
