@@ -7,8 +7,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EquipoFutbolDAO {
+public class EquipoFutbolDAO implements IEquipoFutbolDAO {
 
+    @Override
     public List<EquipoFutbol> listarTodos() throws SQLException, DatoInvalidoException {
         List<EquipoFutbol> lista = new ArrayList<>();
         String sql = """
@@ -35,6 +36,7 @@ public class EquipoFutbolDAO {
         return lista;
     }
 
+    @Override
     public boolean existeCodigo(String codigo) throws SQLException {
         String sql = "SELECT 1 FROM equipo_futbol WHERE codigo = ?";
         try (Connection conn = ConexionBD.getConnection();
@@ -46,7 +48,8 @@ public class EquipoFutbolDAO {
         }
     }
 
-    public void insertar(EquipoFutbol eq) throws SQLException {
+    @Override
+    public boolean insertar(EquipoFutbol eq) throws SQLException {
         String sql = """
             INSERT INTO equipo_futbol (
                 codigo, tipo_equipo, nombre, cantidad_jugadores, color_camiseta,
@@ -59,11 +62,12 @@ public class EquipoFutbolDAO {
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             cargarParametros(ps, eq, true);
-            ps.executeUpdate();
+            return ps.executeUpdate() > 0;
         }
     }
 
-    public void actualizar(EquipoFutbol eq) throws SQLException {
+    @Override
+    public boolean actualizar(EquipoFutbol eq) throws SQLException {
         String sql = """
             UPDATE equipo_futbol SET
                 tipo_equipo = ?, nombre = ?, cantidad_jugadores = ?, color_camiseta = ?,
@@ -76,16 +80,17 @@ public class EquipoFutbolDAO {
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             cargarParametros(ps, eq, false);
-            ps.executeUpdate();
+            return ps.executeUpdate() > 0;
         }
     }
 
-    public void eliminar(String codigo) throws SQLException {
+    @Override
+    public boolean eliminar(String codigo) throws SQLException {
         String sql = "DELETE FROM equipo_futbol WHERE codigo = ?";
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, codigo);
-            ps.executeUpdate();
+            return ps.executeUpdate() > 0;
         }
     }
 
