@@ -8,8 +8,9 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClubDeportivoDAO {
+public class ClubDeportivoDAO implements IClubDeportivoDAO {
 
+    @Override
     public List<ClubDeportivo> listarTodos() throws SQLException, DatoInvalidoException {
         List<ClubDeportivo> lista = new ArrayList<>();
         String sql = "SELECT rut, nombre, sector, telefono FROM club_deportivo ORDER BY nombre";
@@ -30,7 +31,8 @@ public class ClubDeportivoDAO {
         return lista;
     }
 
-    public void insertar(ClubDeportivo club) throws SQLException {
+    @Override
+    public boolean insertar(ClubDeportivo club) throws SQLException {
         String sql = "INSERT INTO club_deportivo (rut, nombre, sector, telefono) VALUES (?, ?, ?, ?)";
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -38,7 +40,7 @@ public class ClubDeportivoDAO {
             ps.setString(2, club.getNombre());
             ps.setString(3, club.getSector());
             ps.setString(4, club.getTelefono());
-            ps.executeUpdate();
+            return ps.executeUpdate() > 0;
         }
     }
 }
