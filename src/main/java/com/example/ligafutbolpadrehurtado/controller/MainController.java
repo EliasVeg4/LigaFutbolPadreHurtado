@@ -1,8 +1,8 @@
 package com.example.ligafutbolpadrehurtado.controller;
 
 import com.example.ligafutbolpadrehurtado.HelloApplication;
-import com.example.ligafutbolpadrehurtado.dao.EquipoFutbolDAO;
 import com.example.ligafutbolpadrehurtado.model.EquipoFutbol;
+import com.example.ligafutbolpadrehurtado.repository.EquipoFutbolRepository;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -31,7 +31,7 @@ public class MainController {
     @FXML private Label lblTotalEquipos;
     @FXML private Label lblSumaCostos;
 
-    private final EquipoFutbolDAO equipoDAO = new EquipoFutbolDAO();
+    private final EquipoFutbolRepository equipoRepo = new EquipoFutbolRepository();
     private final ObservableList<EquipoFutbol> listaMaestra = FXCollections.observableArrayList();
     private FilteredList<EquipoFutbol> listaFiltrada;
 
@@ -61,7 +61,7 @@ public class MainController {
 
     public void cargarDatos() {
         try {
-            listaMaestra.setAll(equipoDAO.listarTodos());
+            listaMaestra.setAll(equipoRepo.obtenerTodos());
             actualizarIndicadores();
         } catch (Exception e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de Base de Datos", e.getMessage());
@@ -121,7 +121,7 @@ public class MainController {
         Optional<ButtonType> res = confirm.showAndWait();
         if (res.isPresent() && res.get() == ButtonType.OK) {
             try {
-                equipoDAO.eliminar(seleccionado.getCodigo());
+                equipoRepo.borrar(seleccionado.getCodigo());
                 cargarDatos();
             } catch (Exception e) {
                 mostrarAlerta(Alert.AlertType.ERROR, "Error al eliminar", e.getMessage());

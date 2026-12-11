@@ -1,8 +1,8 @@
 package com.example.ligafutbolpadrehurtado.controller;
 
-import com.example.ligafutbolpadrehurtado.dao.ClubDeportivoDAO;
-import com.example.ligafutbolpadrehurtado.dao.EquipoFutbolDAO;
 import com.example.ligafutbolpadrehurtado.model.*;
+import com.example.ligafutbolpadrehurtado.repository.ClubDeportivoRepository;
+import com.example.ligafutbolpadrehurtado.repository.EquipoFutbolRepository;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -19,7 +19,7 @@ public class FormController {
     @FXML private ComboBox<String> cmbRama;
     @FXML private ComboBox<String> cmbEstado;
 
-    // Club Deportivo
+
     @FXML private CheckBox chkNuevoClub;
     @FXML private ComboBox<ClubDeportivo> cmbClub;
     @FXML private VBox boxNuevoClub;
@@ -28,7 +28,7 @@ public class FormController {
     @FXML private ComboBox<String> cmbSectorClub;
     @FXML private TextField txtTelefonoClub;
 
-    // Campos específicos
+
     @FXML private VBox boxFutbol11;
     @FXML private ComboBox<String> cmbCategoriaF11;
     @FXML private ComboBox<String> cmbCanchaF11;
@@ -41,8 +41,8 @@ public class FormController {
     @FXML private ComboBox<String> cmbNivelFs;
     @FXML private CheckBox chkPetosFs;
 
-    private final ClubDeportivoDAO clubDAO = new ClubDeportivoDAO();
-    private final EquipoFutbolDAO equipoDAO = new EquipoFutbolDAO();
+    private final ClubDeportivoRepository clubRepo = new ClubDeportivoRepository();
+    private final EquipoFutbolRepository equipoRepo = new EquipoFutbolRepository();
     private EquipoFutbol equipoEditar;
 
     @FXML
@@ -76,7 +76,7 @@ public class FormController {
 
     private void cargarClubes() {
         try {
-            cmbClub.setItems(FXCollections.observableArrayList(clubDAO.listarTodos()));
+            cmbClub.setItems(FXCollections.observableArrayList(clubRepo.obtenerTodos()));
         } catch (Exception e) {
             mostrarError("Error al cargar clubes: " + e.getMessage());
         }
@@ -144,13 +144,13 @@ public class FormController {
                         cmbSectorClub.getValue(),
                         txtTelefonoClub.getText()
                 );
-                clubDAO.insertar(clubSeleccionado);
+                clubRepo.guardar(clubSeleccionado);
             } else {
                 clubSeleccionado = cmbClub.getValue();
             }
 
             String codigo = txtCodigo.getText().trim().toUpperCase();
-            if (equipoEditar == null && equipoDAO.existeCodigo(codigo)) {
+            if (equipoEditar == null && equipoRepo.existeCodigo(codigo)) {
                 throw new DatoInvalidoException("Ya existe un equipo registrado con el código " + codigo);
             }
 
@@ -178,9 +178,9 @@ public class FormController {
             };
 
             if (equipoEditar == null) {
-                equipoDAO.insertar(equipo);
+                equipoRepo.guardar(equipo);
             } else {
-                equipoDAO.actualizar(equipo);
+                equipoRepo.modificar(equipo);
             }
 
             cerrarVentana();
